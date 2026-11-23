@@ -22,29 +22,38 @@
 <body>
     <header id=react-header-container></header>
     <main id="homemain">
-        <section id="intro-section">
+        <section id="intro-section" class="animations-paused">
             <section id="introDesc">
                 <h1 id="welcomeMessage">Hi, I'm Emily!👋</h1>
                 <p >
                     Biology grad turned UX Designer for government, healthcare and non-profit spaces. I make things: accessible interfaces, design systems, and the occasional imaginary world.
                 </p>
-                <p>I'm <a href="../Images/NNG-UX-Certificate-1072718-Diaz_Letter.pdf" target="_blank"
-                        rel="noopener noreferrer">NN/G certified</a> and have Public Trust Clearance.</p>
                 <p>
                     Feel free to check out my projects below or explore the overarching site.
                 </p>
+                <p><em>Disclaimer: I am not a frog. I just think they're cute.</em></p>
+               
 
             </section>
             <section id="frogprofile">
-                <div class="frogvideo">
-                    <video id="frogvideo" width="600px" autoplay muted playsinline loop preload="metadata" loading="lazy">
-                        <source src="../Images/frogfulltimelapse.mp4" type="video/mp4">
-                    </video>
-                    <button class="frogvideo__pause" type="button" aria-label="Pause frog video">
-                        <span class="frogvideo__icon" aria-hidden="true"></span>
-                    </button>
+                <div class="frog-animation" role="img" aria-label="Animated froggy astronaut"
+                    data-frame-prefix="../Images/Froggy%20Astronaut/L0-Merged%20layer-F">
+                    <img class="frog-animation__frame"
+                        src="../Images/Froggy%20Astronaut/L0-Merged%20layer-F0.png" alt="">
                 </div>
-                <p>*Disclaimer: I am not a frog. I just think they are cute.</p>
+                 <label class="animation-control">
+                    <span>Frog Float</span>
+                    <span class="animation-switch">
+                        <input id="animation-toggle" class="animation-switch__input" type="checkbox"
+                            role="switch">
+                        <span class="animation-switch__track" aria-hidden="true">
+                            <span class="animation-switch__status animation-switch__status--on">On</span>
+                            <span class="animation-switch__status animation-switch__status--off">Off</span>
+                            <span class="animation-switch__thumb"></span>
+                        </span>
+                    </span>
+                </label>
+                
             </section>
         </section>
         </section>
@@ -71,74 +80,109 @@
                 </p>
                 <p> When I'm not tangled in code or wireframes, I enjoy drawing, reading, writing,
                     playing video
-                    games, or spending time with my husband and my two gremlins (pictured below):
+                    games, or spending time with my husband and my two gremlins. 
                 </p>
-                <section id="aboutmegraphicsMain">
-                    <div class="imgframe">
-                        <img src="../Images/hex.jpg" tabindex="0">
-                        <h3>Hex</h3>
+                <section class="hobby-inventory" aria-labelledby="hobby-inventory-title">
+                    <div class="hobby-inventory__heading">
+                        <h3 id="hobby-inventory-title">Emily's Inventory</h3>
                     </div>
-                    <div class="imgframe">
-                        <img src="../Images/cashew.jpg" tabindex="0">
-                        <h3>Cashew</h3>
+                    <ul class="hobby-inventory__items">
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="A strange artifact??"
+                                data-link="../worldmap/">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite" src="../Images/Map.png" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">World Map</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="I doodle. From time to time.">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite" src="../Images/Pencil.png" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">Pencil</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="Currently re-reading Mistborn.">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite" src="../Images/Book.png" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">Fantasy Novel</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="DELTARUUUUNE~">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite" src="../Images/Game.png" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">Game Controller</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="AKA Donkey. AKA Gremlin #1.">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite hobby-inventory__sprite--default"
+                                        src="../Images/hexpixel.png" alt="">
+                                    <img class="hobby-inventory__sprite hobby-inventory__sprite--hover"
+                                        src="../Images/hexpixel.gif" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">Hex</span>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="hobby-inventory__item" type="button" aria-pressed="false"
+                                aria-controls="hobby-inventory-description"
+                                data-description="AKA Monkey. AKA Gremlin #2.">
+                                <span class="hobby-inventory__art hobby-inventory__art--sprite" aria-hidden="true">
+                                    <img class="hobby-inventory__sprite hobby-inventory__sprite--default"
+                                        src="../Images/cashewneutral.png" alt="">
+                                    <img class="hobby-inventory__sprite hobby-inventory__sprite--hover"
+                                        src="../Images/cashewpet.png" alt="">
+                                </span>
+                                <span class="hobby-inventory__item-info">
+                                    <span class="hobby-inventory__item-name">Cashew</span>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="hobby-inventory__description" id="hobby-inventory-description" aria-live="polite">
+                        <h4 class="hobby-inventory__description-title">Details</h4>
+                        <p class="hobby-inventory__description-text">Select an item to see what it's for.</p>
+                        <button class="hobby-inventory__description-action" type="button" hidden>View World Map</button>
                     </div>
                 </section>
 
-                <p>Feel free to reach out to me if you have further questions, a business opportunity,
-                    or
-                    simply just
-                    want a
-                    e-pen pal.</p>
-                <form class="contact-form" action="https://formsubmit.co/emilmdiaz@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from your portfolio">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://emilydiaz.github.io/Personal-Website/">
-                    <input type="hidden" name="_captcha" value="false">
-                    <div class="contact-form__fields">
-                        <label class="contact-form__field">
-                            Your name
-                            <input name="name" type="text" autocomplete="name" required>
-                        </label>
-                        <label class="contact-form__field">
-                            Your email
-                            <input name="email" type="email" autocomplete="email" required>
-                        </label>
-                        <label class="contact-form__field contact-form__field--message">
-                            Message
-                            <textarea name="message" rows="5" required></textarea>
-                        </label>
-                    </div>
-                    <button type="submit">Submit</button>
-                </form>
+
+             
             </section>
             <section id="aboutmegraphicsRight">
                 <img src="../Images/littleme.svg">
             </section>
         </section>
 
-        <section id="port">      
-            <section id="portDesc">
-                <h2>Port</h2>
-                <p>
-                    You enter the port, the smell of the fishmonger's fresh catch smacking you across the face.
-                </p>
-                <p>
-                    A friendly frogman waves at you through the crowd of early risers, beckoning you over to where he sits on
-                    his raft.
-                </p>
-                <p>
-                    When you approach, he croaks, "You look like you're up for adventure! Would you like to set sail with me?"
-                </p>
-                <p>
-                    Do you want to take a look at the island map or do you want to see where the waves take us?
-                </p>
-                <section id="options">
-                    <a href="../worldmap/"><button>View World Map</button></a>
-                    <button id="randomIslandbttn">Surprise me!</button>
-                </section>
-            </section>
-            <img src="../Images/fisherman.png">
-        </section>
+        
     </main>
     <footer id="react-footer-container"></footer>
     <script src="index.js" async></script>

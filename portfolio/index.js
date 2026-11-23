@@ -3,6 +3,70 @@
 
 
 window.addEventListener('load', () => {
+  const frogAnimation = document.querySelector(".frog-animation");
+  const frogFrame = frogAnimation?.querySelector(".frog-animation__frame");
+  const animationToggle = document.getElementById("animation-toggle");
+  const introSection = document.getElementById("intro-section");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frogIsVisible = !("IntersectionObserver" in window);
+  let frogFrameIndex = 0;
+  let frogTimer = 0;
+  const framePrefix = frogAnimation?.dataset.framePrefix;
+  const frogFrames = framePrefix
+    ? Array.from({ length: 5 }, (_, index) => {
+        const frame = new Image();
+        frame.src = new URL(`${framePrefix}${index}.png`, document.baseURI).href;
+        return frame;
+      })
+    : [];
+
+  const stopFrogAnimation = () => {
+    window.clearInterval(frogTimer);
+    frogTimer = 0;
+  };
+  const updateAnimationState = () => {
+    const animationsEnabled = animationToggle?.checked ?? true;
+    const animationsActive =
+      animationsEnabled &&
+      document.visibilityState === "visible" &&
+      !prefersReducedMotion.matches;
+    introSection?.classList.toggle("animations-paused", !animationsActive);
+
+    if (
+      !frogFrame ||
+      !frogFrames.length ||
+      !animationsActive ||
+      !frogIsVisible
+    ) {
+      stopFrogAnimation();
+      return;
+    }
+
+    if (!frogTimer) {
+      frogTimer = window.setInterval(() => {
+        frogFrameIndex = (frogFrameIndex + 1) % frogFrames.length;
+        frogFrame.src = frogFrames[frogFrameIndex].src;
+      }, 500);
+    }
+  };
+
+  if (frogAnimation && "IntersectionObserver" in window) {
+    const frogObserver = new IntersectionObserver(([entry]) => {
+      frogIsVisible = entry.isIntersecting;
+      updateAnimationState();
+    });
+    frogObserver.observe(frogAnimation);
+  }
+
+  if (animationToggle) {
+    animationToggle.addEventListener("change", updateAnimationState);
+  }
+  document.addEventListener("visibilitychange", updateAnimationState);
+  window.addEventListener("pagehide", stopFrogAnimation);
+  window.addEventListener("pageshow", updateAnimationState);
+  prefersReducedMotion.addEventListener("change", updateAnimationState);
+  updateAnimationState();
+
   const correspondenceproject = document.getElementById("correspondenceproject");
   const reassigncasesproject = document.getElementById("reassigncasesproject");
   const decisionevaluationsproject = document.getElementById("decisionevaluationsproject");
@@ -29,19 +93,28 @@ window.addEventListener('load', () => {
   ProjectAnimation(scannerproject);
   ProjectAnimation(reach4helpproject);
 
-  const frogvideo = document.getElementById("frogvideo");
-  const frogvideoPause = document.querySelector(".frogvideo__pause");
-  if (frogvideo && frogvideoPause) {
-    frogvideoPause.addEventListener("click", () => {
-      if (frogvideo.paused) {
-        frogvideo.play();
-        frogvideoPause.setAttribute("aria-label", "Pause frog video");
-        frogvideoPause.classList.remove("is-playing");
-      } else {
-        frogvideo.pause();
-        frogvideoPause.setAttribute("aria-label", "Play frog video");
-        frogvideoPause.classList.add("is-playing");
+  const hobbyInventory = document.querySelector(".hobby-inventory");
+  if (hobbyInventory) {
+    const hobbyItems = hobbyInventory.querySelectorAll(".hobby-inventory__item");
+    const descriptionTitle = hobbyInventory.querySelector(".hobby-inventory__description-title");
+    const descriptionText = hobbyInventory.querySelector(".hobby-inventory__description-text");
+    const descriptionAction = hobbyInventory.querySelector(".hobby-inventory__description-action");
+
+    descriptionAction.addEventListener("click", () => {
+      if (descriptionAction.dataset.link) {
+        window.location.assign(descriptionAction.dataset.link);
       }
+    });
+
+    hobbyItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        hobbyItems.forEach((hobbyItem) => hobbyItem.setAttribute("aria-pressed", "false"));
+        item.setAttribute("aria-pressed", "true");
+        descriptionTitle.textContent = item.querySelector(".hobby-inventory__item-name").textContent;
+        descriptionText.textContent = item.dataset.description;
+        descriptionAction.dataset.link = item.dataset.link || "";
+        descriptionAction.hidden = !descriptionAction.dataset.link;
+      });
     });
   }
 

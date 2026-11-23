@@ -20,18 +20,168 @@
 #intro-section {
     display: flex;
     gap: 60px;
-    margin-bottom: 30px;
-    border-radius: 5px;
-    margin: 0em 4em 4em 4em;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    padding:  4em;
+    background: linear-gradient(180deg, #2b2928 0%, var(--primary-color) 100%);
+}
 
+#intro-section::before,
+#intro-section::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    content: "";
+    background-repeat: no-repeat;
+}
+
+#intro-section::before {
+    background-image:
+        radial-gradient(1.5px 1.5px at 8% 16%, rgba(255, 255, 255, .9) 50%, transparent 100%),
+        radial-gradient(2px 2px at 19% 46%, rgba(255, 255, 255, .8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 33% 24%, rgba(255, 255, 255, .85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 48% 62%, rgba(255, 255, 255, .8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 62% 13%, rgba(255, 255, 255, .9) 50%, transparent 100%),
+        radial-gradient(2px 2px at 77% 38%, rgba(255, 255, 255, .8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 21%, rgba(255, 255, 255, .9) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 87% 72%, rgba(255, 255, 255, .75) 50%, transparent 100%);
+    animation: intro-stars-twinkle 4s ease-in-out infinite alternate;
+}
+
+#intro-section::after {
+    background-image:
+        radial-gradient(1px 1px at 14% 73%, rgba(255, 255, 255, .8) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 27% 12%, rgba(255, 255, 255, .75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 42% 38%, rgba(255, 255, 255, .9) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 56% 81%, rgba(255, 255, 255, .8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 71% 21%, rgba(255, 255, 255, .85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 82% 55%, rgba(255, 255, 255, .75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 96% 87%, rgba(255, 255, 255, .9) 50%, transparent 100%);
+    animation: intro-stars-twinkle 5.5s ease-in-out -2.5s infinite alternate;
+}
+
+#intro-section.animations-paused::before,
+#intro-section.animations-paused::after{
+    animation-play-state: paused;
+}
+
+#intro-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes intro-stars-twinkle {
+    from {
+        opacity: .25;
+    }
+
+    to {
+        opacity: .85;
+    }
+}
+
+#intro-section h1,
+#intro-section p {
+    color: #f0efed;
 }
 
 #introDesc{
     display: flex;
     flex-direction: column;
 }
+#animation-toggle{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.animation-control{
+    display: inline-flex;
+    align-self: center;
+    align-items: center;
+    gap: .75rem;
+    color: #f0efed;
+    cursor: pointer;
+}
+.animation-switch{
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 80px;
+    height: 36px;
+}
+.animation-switch__track{
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid #aebfc2;
+    border-radius: 999px;
+    background: #526a78;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+#animation-toggle:focus-visible + .animation-switch__track{
+    outline: 2px solid #f0efed;
+    outline-offset: 4px;
+}
+.animation-switch__thumb{
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f0efed;
+    transition: left .2s ease, background-color .2s ease;
+}
+#animation-toggle:checked + .animation-switch__track{
+    border-color: #d4e6e3;
+    background: #d4e6e3;
+}
+#animation-toggle:checked + .animation-switch__track .animation-switch__thumb{
+    left: 46px;
+    background: var(--tertiary-color);
+}
+.animation-switch__status{
+    position: absolute;
+    top: 50%;
+    z-index: 0;
+    color: #f0efed;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+.animation-switch__status--on{
+    display: none;
+    left: 9px;
+    color: #263d4b;
+}
+.animation-switch__status--off{
+    right: 8px;
+}
+#animation-toggle:checked + .animation-switch__track .animation-switch__status--on{
+    display: block;
+}
+#animation-toggle:checked + .animation-switch__track .animation-switch__status--off{
+    display: none;
+}
+@media (prefers-reduced-motion: reduce){
+    .animation-switch__track,
+    .animation-switch__thumb{
+        transition: none;
+    }
+}
 #introDesc p a{
-    color: var(--primary-color);
+    color: #d4e6e3;
 }
 
 #moreDetails{
@@ -53,79 +203,20 @@
     justify-content: center;
     align-items: flex-end;
 }
-.frogvideo{
+.frog-animation{
     position: relative;
-    line-height: 0;
-}
-.frogvideo__pause{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: grid;
-    width: 76px;
-    height: 76px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, .72);
-    color: white;
-    cursor: pointer;
-    box-sizing: border-box;
-    opacity: 0;
-    place-items: center;
-    transform: translate(-50%, -50%);
-    transition: opacity .2s ease-in-out, background-color .2s ease-in-out;
-}
-.frogvideo__icon{
-    position: relative;
-    display: block;
-    width: 24px;
-    height: 30px;
-}
-.frogvideo__icon::before,
-.frogvideo__icon::after{
-    position: absolute;
-    top: 0;
-    width: 7px;
-    height: 30px;
-    border-radius: 1px;
-    background-color: currentColor;
-    content: "";
-}
-.frogvideo__icon::before{
-    left: 1px;
-}
-.frogvideo__icon::after{
-    right: 1px;
-}
-.frogvideo__pause.is-playing .frogvideo__icon{
-    width: 0;
-    height: 0;
-    border-top: 15px solid transparent;
-    border-bottom: 15px solid transparent;
-    border-left: 22px solid currentColor;
-}
-.frogvideo__pause.is-playing .frogvideo__icon::before,
-.frogvideo__pause.is-playing .frogvideo__icon::after{
-    display: none;
-}
-.frogvideo:hover .frogvideo__pause,
-.frogvideo__pause:focus-visible{
-    opacity: 1;
-}
-.frogvideo__pause:hover{
-    background-color: rgba(0, 0, 0, .88);
-    box-shadow: none;
-    transform: translate(-50%, -50%);
-}
-.frogvideo__pause:focus-visible{
-    outline: 3px solid var(--primary-color);
-    outline-offset: 4px;
-    transform: translate(-50%, -50%);
-}
-.frogvideo video{
-    display: block;
+    flex: 0 0 auto;
+    width: 320px;
     max-width: 100%;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+}
+.frog-animation__frame{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
 }
 #frogprofile>p{
     align-self: center;
@@ -288,6 +379,158 @@
     color: #0071bc;
     font-style: italic;
 }
+.hobby-inventory{
+    width: min(100%, 720px);
+    box-sizing: border-box;
+    margin: 8px 0 30px;
+    padding: 18px;
+    border: 4px solid #263d4b;
+    background-color: #40617c;
+    box-shadow: inset 0 0 0 3px #7890a0, 6px 6px 0 rgba(24, 49, 66, .2);
+}
+.hobby-inventory__heading{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: white;
+    font-family: 'Pixelify-SemiBold', sans-serif;
+}
+.hobby-inventory__heading h3{
+    margin: 0;
+    color: white;
+    font-family: 'Pixelify-SemiBold', sans-serif;
+    font-size: 26px;
+}
+.hobby-inventory__heading span{
+    padding: 4px 8px;
+    border: 2px solid #263d4b;
+    background-color: #d4e6e3;
+    color: #263d4b;
+    font-size: 16px;
+}
+.hobby-inventory__items{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.hobby-inventory__item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    border: 3px solid #263d4b;
+    background-color: #d4e6e3;
+    box-shadow: inset 0 0 0 2px white;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transform: translateY(0);
+    transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.hobby-inventory__item:hover,
+.hobby-inventory__item[aria-pressed="true"]{
+    background-color: #fff;
+    box-shadow: inset 0 0 0 2px #dc9b9b, 0 4px 0 #263d4b;
+    transform: translateY(-2px);
+}
+.hobby-inventory__item:focus-visible{
+    outline: 3px solid #dc9b9b;
+    outline-offset: 3px;
+}
+.hobby-inventory__item-info{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.hobby-inventory__item-name{
+    color: #263d4b;
+    font-family: 'Pixelify-SemiBold', sans-serif;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+.hobby-inventory__item-hobby{
+    margin-top: 2px;
+    color: #526a78;
+    font-size: 16px;
+    line-height: 1.4;
+}
+.hobby-inventory__art{
+    display: grid;
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    border: 2px dashed #7890a0;
+    background-color: #f7faf9;
+    color: #526a78;
+    place-items: center;
+    text-align: center;
+}
+.hobby-inventory__art span{
+    font-size: 12px;
+    line-height: 1.3;
+}
+.hobby-inventory__art--sprite{
+    position: relative;
+    overflow: hidden;
+    border-style: solid;
+}
+.hobby-inventory__sprite{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+.hobby-inventory__sprite--hover{
+    display: none;
+}
+.hobby-inventory__item:hover .hobby-inventory__sprite--default,
+.hobby-inventory__item:focus-visible .hobby-inventory__sprite--default,
+.hobby-inventory__item[aria-pressed="true"] .hobby-inventory__sprite--default{
+    display: none;
+}
+.hobby-inventory__item:hover .hobby-inventory__sprite--hover,
+.hobby-inventory__item:focus-visible .hobby-inventory__sprite--hover,
+.hobby-inventory__item[aria-pressed="true"] .hobby-inventory__sprite--hover{
+    display: block;
+}
+.hobby-inventory__description{
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 3px solid #263d4b;
+    background-color: #f7faf9;
+    box-shadow: inset 0 0 0 2px #d4e6e3;
+}
+.hobby-inventory__description h4{
+    margin: 0;
+    color: #263d4b;
+    font-family: 'Pixelify-SemiBold', sans-serif;
+    font-size: 20px;
+}
+.hobby-inventory__description p{
+    margin: 4px 0 0;
+    color: #526a78;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.hobby-inventory__description-action{
+    margin-top: 12px;
+}
+.hobby-inventory__description-action[hidden]{
+    display: none;
+}
+.hobby-inventory__description-action:focus-visible{
+    outline: 3px solid #263d4b;
+    outline-offset: 3px;
+}
 .contact-form{
     width: min(100%, 760px);
     margin-top: 24px;
@@ -404,7 +647,7 @@ button:hover{
 @media screen and (max-width: 1024px) {
     #intro-section {
         flex-direction: column;
-        margin: 0 2em 2em;
+        padding: 0 2em 2em;
         gap: 2rem;
     }
 
@@ -445,10 +688,13 @@ button:hover{
 }
 
 @media screen and (max-width: 768px) {
-    #intro-section,
     #aboutme,
     #port {
         margin: 0 1em 1.5em;
+    }
+
+    #intro-section {
+        padding: 0 1em 1.5em;
     }
 
     #introDesc > h1,
@@ -483,6 +729,22 @@ button:hover{
         width: 100%;
     }
 
+    .hobby-inventory__item{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hobby-inventory__art{
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .hobby-inventory__art--sprite{
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+    }
+
     .contact-form__fields {
         grid-template-columns: 1fr;
     }
@@ -510,7 +772,7 @@ button:hover{
     }
 
     #intro-section {
-        margin: 0 1em 1.5em;
+        padding: 0 1em 1.5em;
     }
 
     .Projects {
@@ -525,4 +787,13 @@ button:hover{
     #port {
         padding: 1.5em 1em;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro-section::before,
+    #intro-section::after {
+        animation: none;
+        opacity: .55;
+    }
+
 }
