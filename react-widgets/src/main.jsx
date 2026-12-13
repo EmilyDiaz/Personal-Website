@@ -112,15 +112,13 @@ if (designprojectRoot) {
         alt1="Mural"
         alt2="Figma"
       />*/}
-      {/*
-      <ProjectTemplate
+      
+      {/*<ProjectTemplate
         projecturl={resolveSitePath('portfolio/designsystem/')}
         projectid="designsystemproject"
-        projectname="Case Management Software Design System"
-        stickername="NDA"
-        projectdescription="Enhanced and maintained a VA Design system based library with over 100 components through the use of layout features, variables, components, and AI."
-      alt1="Mural"
-      alt2="Figma"*/}
+        projectname="Building an accessible design system"
+        projectimg={resolveSitePath('Images/DecisionEvalCover.svg')}
+        projectdescription="Ongoing case study pertaining to my experience in building and maintaining accessible design components and systems."/>*/}
 
 
       {/*<ProjectTemplate

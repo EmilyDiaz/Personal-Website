@@ -9,6 +9,7 @@
   <script type="module" src="../../assets/dist/react-components.js"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="../../Images/faviconbigger.png">
   <script src="../../base-path.js"></script>
+  <script src="./iframe.js" defer></script>
   <script defer src="https://t.contentsquare.net/uxa/23b163c6b2856.js"></script>
 </head>
 <!-- Google tag (gtag.js) -->
@@ -166,6 +167,7 @@
         <img src="/Images/Profile Setup 1.svg"/>
         <img src="/Images/Assignments Dashboard.png"/>
       </div>
+
     </section>
     <section class="feedbackiteration">
       <section class="featureheader">
@@ -209,7 +211,29 @@
       <p>Having to balance my regular workload while researching, designing and building this app all by myself was quite a challenge,
         but it was also very exciting to see the app go beyond the Figma canvas and be utilized by the direct users.
       </p>
+      <section class="powerapp-prototype" aria-labelledby="powerapp-prototype-title">
+        <h3 id="powerapp-prototype-title">Try the X&amp;D Advisor Hub prototype</h3>
+        <p>Complete first-time onboarding, then explore the dashboard and manage sample advisor and advisee assignments. This application was 
+          originally built using Microsoft PowerApps, so there may be some limitations and differences in the prototype.
+        </p>
+        <button
+          class="powerapp-prototype__reset"
+          id="powerapp-prototype-reset"
+          type="button"
+          aria-controls="powerapp-prototype-frame"
+        >
+          Reset demo
+        </button>
+        <iframe
+          class="powerapp-prototype__frame"
+          id="powerapp-prototype-frame"
+          src="../../assets/powerapp/powerapp.html"
+          title="Interactive X&D Advisor Hub prototype"
+          loading="lazy"
+        ></iframe>
+      </section>
     </section>
+    
   </main>
   <section class="related-casestudies" aria-labelledby="related-casestudies-title">
     <h2 id="related-casestudies-title">Explore my other case studies</h2>

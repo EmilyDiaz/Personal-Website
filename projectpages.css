@@ -33,6 +33,9 @@ body {
 .problemsol>div>p{
     color: rgb(226, 226, 226);
 }
+.problemsol>div>ul>li{
+    color: rgb(226, 226, 226);
+}
 .research{
     padding: 4em 10em;
 }
@@ -271,6 +274,200 @@ figure>img {
 .related-casestudy:focus-visible {
     outline: 3px solid var(--tertiary-color);
     outline-offset: 4px;
+}
+
+.design-system-playground {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 2rem auto 0;
+    overflow: hidden;
+    border: 1px solid var(--secondary-color);
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #1b1b1b;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 12%);
+}
+
+.design-system-playground__header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--secondary-color);
+    background: #f7f9f8;
+}
+
+.design-system-playground__header p {
+    margin: 0 0 0.25rem;
+    color: var(--paragraph-color);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.design-system-playground__header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.design-system-playground__layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+}
+
+.design-system-playground__sidebar {
+    padding: 1.25rem;
+    border-right: 1px solid var(--secondary-color);
+    background: #f7f9f8;
+}
+
+.design-system-playground__sidebar h3 {
+    margin: 0 0 0.75rem;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.design-system-playground__component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.design-system-component-button {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: #1b1b1b;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.design-system-component-button:hover {
+    background: var(--secondary-color);
+}
+
+.design-system-component-button[aria-pressed="true"] {
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+}
+
+.design-system-component-button:focus-visible {
+    outline: 3px solid var(--tertiary-color);
+    outline-offset: 2px;
+}
+
+.design-system-playground__preview {
+    min-width: 0;
+    padding: 1.25rem;
+}
+
+.design-system-playground__preview-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.design-system-playground__preview-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1.125rem;
+}
+
+.design-system-playground__preview-header p {
+    margin: 0;
+    color: var(--paragraph-color);
+    font-size: 0.875rem;
+}
+
+.design-system-component-frame {
+    display: block;
+    width: 100%;
+    height: 32rem;
+    border: 1px solid #d4e6e3;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.design-system-component-frame[data-demo="multiselect"] {
+    height: 22rem;
+}
+
+.powerapp-prototype {
+    margin-top: 3rem;
+    color: #fff;
+}
+
+.powerapp-prototype h3 {
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.powerapp-prototype p {
+    color: rgb(226, 226, 226);
+}
+
+.powerapp-prototype__reset {
+    display: block;
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.35rem;
+    background: var(--tertiary-color);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.powerapp-prototype__reset:hover {
+    filter: brightness(1.15);
+}
+
+.powerapp-prototype__reset:focus-visible {
+    outline: 3px solid var(--tertiary-color);
+    outline-offset: 2px;
+}
+
+.powerapp-prototype__frame {
+    display: block;
+    width: 100%;
+    height: 720px;
+    margin-top: 0.75rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 0.5rem;
+    background: #e8f1ef;
+}
+
+@media screen and (max-width: 700px) {
+    .design-system-playground__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .design-system-playground__sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--secondary-color);
+    }
+
+    .design-system-playground__component-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+
+    .design-system-component-button {
+        width: auto;
+        min-width: max-content;
+        text-align: center;
+    }
+
+    .design-system-playground__preview {
+        padding: 1rem;
+    }
+
 }
 
 .process-imgs{

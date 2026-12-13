@@ -5,11 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:multiselect && npm run build:disabled-submit && npm run build:enabled-submit && npm run build:powerapp",
+    "build:multiselect": "vite build --config vite.multiselect.config.js",
+    "build:disabled-submit": "vite build --config vite.disabled-submit.config.js",
+    "build:enabled-submit": "vite build --config vite.enabled-submit.config.js",
+    "build:powerapp": "vite build --config vite.powerapp.config.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@trussworks/react-uswds": "^13.0.1",
+    "@uswds/uswds": "^3.14.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },

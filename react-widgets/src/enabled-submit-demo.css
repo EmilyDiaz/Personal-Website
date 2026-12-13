@@ -1,0 +1,46 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1b1b1b;
+  font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.enabled-submit-demo {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.enabled-submit-demo h1 {
+  margin: 0 0 1.5rem;
+  color: #1b1b1b;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.enabled-submit-form,
+.enabled-submit-form .formfields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.enabled-submit-form .usa-label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.enabled-submit-form .usa-date-picker {
+  max-width: 100%;
+}
+
+.enabled-submit-form .usa-button {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
