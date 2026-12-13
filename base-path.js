@@ -11,6 +11,10 @@
       return;
     }
 
+    if (siteBase !== '/' && value.startsWith(siteBase)) {
+      return;
+    }
+
     const cleanedPath = value.replace(/^\/+/, '');
     element.setAttribute(attributeName, `${siteBase}${cleanedPath}`);
   }
