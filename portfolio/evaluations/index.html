@@ -221,10 +221,23 @@
   </section>
   <footer id="react-footer-container"></footer>
   <script>
+    const siteBase = window.location.pathname.includes('/Personal-Website/') ? '/Personal-Website/' : '/';
+    const resolveComparisonImagePath = (path) => {
+      if (!path.startsWith('/') || path.startsWith('//')) {
+        return path;
+      }
+
+      if (siteBase !== '/' && path.startsWith(siteBase)) {
+        return path;
+      }
+
+      return `${siteBase}${path.replace(/^\/+/, '')}`;
+    };
+
     document.querySelectorAll('[data-image-comparison]').forEach((comparison) => {
       const comparisonImages = [
-        { label: 'Before', src: comparison.dataset.beforeSrc, alt: comparison.dataset.beforeAlt },
-        { label: 'After', src: comparison.dataset.afterSrc, alt: comparison.dataset.afterAlt },
+        { label: 'Before', src: resolveComparisonImagePath(comparison.dataset.beforeSrc), alt: comparison.dataset.beforeAlt },
+        { label: 'After', src: resolveComparisonImagePath(comparison.dataset.afterSrc), alt: comparison.dataset.afterAlt },
       ];
       const image = comparison.querySelector('[data-comparison-image]');
       const label = comparison.querySelector('[data-comparison-label]');
