@@ -792,7 +792,7 @@ figure>img {
     color: var(--primary-color);
 }
 .process-imgs img:not(.modalImg, .designtokens, .atomicdesign, [data-comparison-image]){
-    width: 95%
+    width:100%
 }
 #powerappstable{
     width: 100%;
@@ -916,7 +916,53 @@ figure>img {
     background-position: center;
     border-radius: 10px;
 }
-
+.gridimgs{
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+}
+.gridimgs>img{
+    height:100%
+}
+.gridimgs__zoomable{
+    cursor: zoom-in;
+}
+.gridimgs__zoomable:hover{
+    opacity: 0.85;
+}
+.grid-image-modal{
+    position: fixed;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0;
+    padding: 3rem;
+    border: 0;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+.grid-image-modal[open]{
+    display: flex;
+}
+.grid-image-modal__image{
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+.grid-image-modal__close{
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
 @media screen and (max-width: 1100px) {
     .projectsummary,
     .research,

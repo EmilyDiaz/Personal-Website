@@ -86,15 +86,27 @@
                         every 24 hours, so priority order in the queue updated daily.
                     </p>
                     <p>The queue is deliberately not sortable, since reordering it would undermine the priority ranking
-                        it exists to enforce. A yellow "SCH" badge also replaced the previous
+                        it exists to enforce. A yellow "SCH" badge replaced the previous
                         design's plain black line for cutoff dates assigned by hearing admins, giving supervisors and
                         coordinators a clear, labeled indicator of when a hearing is
                         eligible to be scheduled based on that month's scheduling capacity.
+                    </p>
+                    <p>As the new queue was designed, stakeholders identified the need for more data in the tables than originally anticipated. I walked them
+                        through potential issues with adding more columns, such as odd text wrapping and the need for horizontal scrolling, and helped stakeholders identify only the most critical data points to include in the table.
+                    </p>
+                    <p>
+                        Still, there was 
+                        a lot of information present. I grouped data points by common themes and played around with different ideas to present the table data in a cleaner way, ultimately going with stacked column cells in order to make the information immediately present and avoid 508 risks, such as small font sizes and targeting issues.
                     </p>
                 </div>
 
             </section>
             <div class="process-imgs">
+                <div class="gridimgs">
+                    <img src="/Images/accordiontable.jpg" alt="Image of a table with expandable/collapsible rows.">
+                    <img src="/Images/detailedmodal.jpg" alt="Image of a table with a link that opens up a modal with more details.">
+                    <img src="/Images/columnvis.jpg" alt="Image of a table that gives users the ability to select which columns they can see. ">
+                </div> 
                 <img src="/Images/PriorityQueue.svg">
             </div>
         </section>
@@ -222,6 +234,10 @@
 
         </section>
     </main>
+    <dialog class="grid-image-modal" data-grid-image-modal aria-label="Enlarged image">
+        <button class="grid-image-modal__close" type="button" aria-label="Close enlarged image">&times;</button>
+        <img class="grid-image-modal__image" data-grid-image-modal-image alt="">
+    </dialog>
     <section class="related-casestudies" aria-labelledby="related-casestudies-title">
         <h2 id="related-casestudies-title">Explore my other case studies</h2>
         <div class="related-casestudies__grid">
@@ -238,6 +254,44 @@
         </div>
     </section>
     <footer id="react-footer-container"></footer>
+    <script>
+        const gridImageModal = document.querySelector('[data-grid-image-modal]');
+        const gridImageModalImage = gridImageModal.querySelector('[data-grid-image-modal-image]');
+        const gridImageModalClose = gridImageModal.querySelector('.grid-image-modal__close');
+        let activeGridImage;
+
+        document.querySelectorAll('.gridimgs img').forEach((image) => {
+            image.classList.add('gridimgs__zoomable');
+            image.tabIndex = 0;
+            image.setAttribute('role', 'button');
+            image.setAttribute('aria-label', `Enlarge image: ${image.alt}`);
+
+            const openImage = () => {
+                activeGridImage = image;
+                gridImageModalImage.src = image.currentSrc || image.src;
+                gridImageModalImage.alt = image.alt;
+                gridImageModal.showModal();
+            };
+
+            image.addEventListener('click', openImage);
+            image.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openImage();
+                }
+            });
+        });
+
+        gridImageModalClose.addEventListener('click', () => gridImageModal.close());
+        gridImageModal.addEventListener('click', (event) => {
+            if (event.target === gridImageModal) {
+                gridImageModal.close();
+            }
+        });
+        gridImageModal.addEventListener('close', () => {
+            activeGridImage?.focus();
+        });
+    </script>
 </body>
 
 </html>

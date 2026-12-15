@@ -107,8 +107,14 @@
         <p>The idea of advanced search options was also discussed early on in the process of introducing performance
           evaluations into the search page. When it came to pieces of searchable information, what if a user did not
           have a Veteran ID, but the attorney's or judge's name, instead?</p>
-        <p>I designed for an advanced search drawer that gave users the ability to search for performance evaluations by
-          several different criteria.</p>
+        <p>I played around with a few ideas such as having advanced search capabilties inside an accordion or triggered through a toggle on the same page, but ultimately landed on
+          a drawer component. The drawer component helped further emphasize the separation between the two different search types and reduced the concern of a user missing in-line error validation for input fields, in comparison to an accordion or toggle.
+        </p>
+        <div class="gridimgs">
+          <img src="/Images/accordiononly.jpg" alt="Advanced search options in an accordion">
+          <img src="/Images/toggleonly.jpg" alt="Advanced search options shown with a toggle">
+          <img src="/Images/acc+toggle.jpg" alt="Advanced search options combining an accordion and toggle">
+        </div>
         <img src="/Images/Advanced search.svg">
       </div>
     </section>
@@ -204,6 +210,10 @@
 
     </section>
   </main>
+  <dialog class="grid-image-modal" data-grid-image-modal aria-label="Enlarged image">
+    <button class="grid-image-modal__close" type="button" aria-label="Close enlarged image">&times;</button>
+    <img class="grid-image-modal__image" data-grid-image-modal-image alt="">
+  </dialog>
   <section class="related-casestudies" aria-labelledby="related-casestudies-title">
     <h2 id="related-casestudies-title">Explore my other case studies</h2>
     <div class="related-casestudies__grid">
@@ -256,6 +266,43 @@
         toggle.textContent = showingAfter ? '\u2190' : '\u2192';
         toggle.setAttribute('aria-label', showingAfter ? 'Show before design' : 'Show after design');
       });
+    });
+
+    const gridImageModal = document.querySelector('[data-grid-image-modal]');
+    const gridImageModalImage = gridImageModal.querySelector('[data-grid-image-modal-image]');
+    const gridImageModalClose = gridImageModal.querySelector('.grid-image-modal__close');
+    let activeGridImage;
+
+    document.querySelectorAll('.gridimgs img').forEach((image) => {
+      image.classList.add('gridimgs__zoomable');
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', `Enlarge image: ${image.alt}`);
+
+      const openImage = () => {
+        activeGridImage = image;
+        gridImageModalImage.src = image.currentSrc || image.src;
+        gridImageModalImage.alt = image.alt;
+        gridImageModal.showModal();
+      };
+
+      image.addEventListener('click', openImage);
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openImage();
+        }
+      });
+    });
+
+    gridImageModalClose.addEventListener('click', () => gridImageModal.close());
+    gridImageModal.addEventListener('click', (event) => {
+      if (event.target === gridImageModal) {
+        gridImageModal.close();
+      }
+    });
+    gridImageModal.addEventListener('close', () => {
+      activeGridImage?.focus();
     });
   </script>
 </body>
