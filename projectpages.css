@@ -417,14 +417,17 @@ figure>img {
     padding: 0.55rem 0.9rem;
     border-radius: 0.35rem;
     background: var(--tertiary-color);
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
+    color: #183142;
+    font-family: 'Lato-Bold', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: medium;
     cursor: pointer;
 }
 
 .powerapp-prototype__reset:hover {
-    filter: brightness(1.15);
+    transform: translateY(3px);
+    background-color: var(--hover-color);
+    box-shadow: 3px 10px 5px rgb(197, 197, 197);
+    cursor: pointer;
 }
 
 .powerapp-prototype__reset:focus-visible {

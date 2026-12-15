@@ -23,13 +23,37 @@
 <body>
     <section id="museum">
         <img id="museum-wall-image" src="../Images/Museum Wall One.png" alt="Museum Wall One display">
+        <div class="painting-hotspots" id="painting-hotspots" aria-label="Paintings on display"></div>
         <button class="museum-arrow museum-arrow-left" id="museum-prev" type="button" aria-label="Show previous wall image">
             &#10094;
         </button>
         <button class="museum-arrow museum-arrow-right" id="museum-next" type="button" aria-label="Show next wall image">
             &#10095;
         </button>
-        <a class="world-map-button" href="../worldmap/">View world map</a>
+        <div class="gallery-music-control">
+            <button id="gallery-music-toggle" type="button" aria-label="Turn jazz music on" aria-pressed="false">
+                <svg class="gallery-music-icon gallery-music-icon--on" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 4V5L7 9H3z"></path>
+                    <path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path>
+                </svg>
+                <svg class="gallery-music-icon gallery-music-icon--off" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 4V5L7 9H3z"></path>
+                    <path d="m16 9 5 6m0-6-5 6"></path>
+                </svg>
+            </button>
+            <span id="gallery-music-status" aria-live="polite"></span>
+            <a href="https://freesound.org/people/holizna/sounds/629154/" target="_blank" rel="noopener noreferrer">
+                “Lofi Jazz Organ Loop” by holizna (CC0)
+            </a>
+        </div>
+        <audio id="gallery-jazz-audio" src="jazz-organ-loop.mp3" preload="none" loop></audio>
+        <a class="world-map-button" href="../worldmap/">View World Map</a>
     </section>
+    <dialog class="painting-modal" id="painting-modal" aria-label="Zoomed painting view">
+        <div class="painting-modal__stage">
+            <img class="painting-modal__image" id="painting-modal-image" alt="">
+        </div>
+        <button class="painting-modal__close" type="button" aria-label="Close zoomed painting">&times;</button>
+    </dialog>
     <script src="gallery.js"></script>
 </body>

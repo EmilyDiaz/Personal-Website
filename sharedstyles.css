@@ -78,7 +78,9 @@
 
 }
 
-
+button{
+    font-family: 'Lato-Bold', Tahoma, Geneva, Verdana, sans-serif;
+}
 body {
     width: 100%;
     justify-self: center;
